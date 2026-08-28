@@ -28,6 +28,8 @@ export const useSimStore = create<SimUI>((set, get) => ({
       playing: engine.playing,
       speed: engine.speed,
       time: engine.time,
+      energy: engine.getEnergy(),
+      derived: engine.getDerived(),
     }),
   publishRuntime: (patch) => set(patch),
 }))

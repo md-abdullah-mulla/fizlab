@@ -17,7 +17,7 @@ import {
 } from '@/types/scene'
 import { GraphBuffer } from '@/engine/physics/graphBuffer'
 import { cloneBag, type SimBag } from '@/engine/physics/types'
-import { defaultSlider, INITIAL_PARAMS } from '@/engine/math/bindings'
+import { defaultSlider, isInitialParam } from '@/engine/math/bindings'
 import { parseFormula, evaluateParsed } from '@/engine/math/formula'
 import { generateQuiz } from '@/engine/quiz/generate'
 import { cloneScene, defaultParams, SIMULATORS } from '@/engine/scenes/catalog'
@@ -128,9 +128,10 @@ export class SimulationEngine {
     const clamped = Math.min(max, Math.max(min, value))
     const before = recordUndo ? this.snapshotParams() : ''
     this.params = { ...this.params, [name]: clamped }
-    const isInitial = INITIAL_PARAMS.has(name)
-    if (isInitial && this.time < 1e-9) {
+    if (isInitialParam(this.scene.meta.id, name)) {
       this.reset(false)
+    } else {
+      this.refreshBodies()
     }
     this.recomputeFormula()
     if (recordUndo) this.undo.push(`Set ${name}`, before, this.snapshotParams())
@@ -305,10 +306,19 @@ export class SimulationEngine {
     this.bag = { scalars: { ...best.scalars }, flags: { ...best.flags } }
     this.time = best.t
     this.playing = false
-    this.currBodies = this.sim().bodies(this.bag, this.params)
-    this.lastBodies = this.currBodies
+    this.refreshBodies()
     this.recomputeFormula()
     this.emit()
+  }
+
+  private refreshBodies() {
+    this.currBodies = this.sim().bodies(this.bag, this.params)
+    this.lastBodies = this.currBodies.map((b) => ({
+      ...b,
+      position: [...b.position] as Vec3,
+      prevPosition: [...b.position] as Vec3,
+      renderPosition: [...b.position] as Vec3,
+    }))
   }
 
   getBodies(): BodyState[] {

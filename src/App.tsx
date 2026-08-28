@@ -13,7 +13,7 @@ import { engine } from '@/engine/SimulationEngine'
 import { loadLast, persistLast } from '@/engine/serialize'
 import { useHotkeys } from '@/hooks/useHotkeys'
 import { useUIStore } from '@/store/uiStore'
-import { useEffect } from 'react'
+import { useEffect, useLayoutEffect } from 'react'
 
 export default function App() {
   const boot = useUIStore((s) => s.boot)
@@ -41,7 +41,7 @@ export default function App() {
     }
   }, [])
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const last = loadLast()
     if (last) {
       try {
@@ -57,7 +57,9 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = locale === 'bn' ? 'bn' : 'en'
-  }, [locale])
+    document.documentElement.dataset.theme = theme
+    document.documentElement.style.colorScheme = theme
+  }, [locale, theme])
 
   if (boot < 4) return <BootScreen />
 

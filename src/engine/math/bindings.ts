@@ -325,6 +325,18 @@ export const SCENE_PARAMS: Record<SceneKind, string[]> = {
 
 export const INITIAL_PARAMS = new Set(['u', 'theta', 'A', 'v1', 'v2'])
 
+const INITIAL_BY_SCENE: Record<SceneKind, Set<string>> = {
+  projectile: new Set(['u', 'theta']),
+  pendulum: new Set(['theta']),
+  springMass: new Set(['A']),
+  inclinedPlane: new Set(['theta']),
+  collision: new Set(['v1', 'v2']),
+}
+
+export function isInitialParam(kind: SceneKind, name: string): boolean {
+  return INITIAL_BY_SCENE[kind].has(name)
+}
+
 export function defaultSlider(name: string): {
   var: string
   min: number

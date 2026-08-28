@@ -192,8 +192,8 @@ function FormulaEditor() {
               onClick={() => {
                 setDraft(f.raw)
                 setMode('text')
-                engine.setFormula(f.raw)
                 if (f.scene !== engine.scene.meta.id) engine.loadKind(f.scene)
+                engine.setFormula(f.raw)
               }}
             >
               {f.raw}
@@ -231,7 +231,7 @@ function SliderPanel({ locale }: { locale: 'en' | 'bn' }) {
               value={value}
               aria-label={locale === 'bn' ? s.labelBn : s.label}
               onChange={(e) => engine.setParam(s.var, Number(e.target.value), false)}
-              onMouseUp={() => engine.setParam(s.var, engine.params[s.var] ?? s.value, true)}
+              onPointerUp={() => engine.setParam(s.var, engine.params[s.var] ?? s.value, true)}
             />
           </div>
         )

@@ -46,7 +46,7 @@ function QuizBody() {
       <p>{prompt}</p>
       {options.map((opt, idx) => (
         <button
-          key={opt}
+          key={`${idx}-${opt}`}
           className="opt"
           data-sel={sel === idx}
           data-ok={checked && idx === q.answerIndex}

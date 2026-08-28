@@ -107,7 +107,7 @@ export const useUIStore = create<UIState>()(
       toggleVectors: () => set({ vectorsOn: !get().vectorsOn }),
       toggleGraph: () => {
         const on = !get().graphOn
-        set({ graphOn: on, rightTab: on ? 'graph' : get().rightTab })
+        set({ graphOn: on, rightTab: on ? 'graph' : 'readout' })
       },
       toggleTraces: () => set({ tracesOn: !get().tracesOn }),
       togglePerf: () => set({ perfMode: !get().perfMode }),

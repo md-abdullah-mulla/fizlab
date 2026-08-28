@@ -1,0 +1,14 @@
+import { describe, expect, it } from 'vitest'
+import { useUIStore } from './uiStore'
+
+describe('uiStore', () => {
+  it('G-toggle hides graph by switching back to readout', () => {
+    useUIStore.setState({ graphOn: false, rightTab: 'readout' })
+    useUIStore.getState().toggleGraph()
+    expect(useUIStore.getState().graphOn).toBe(true)
+    expect(useUIStore.getState().rightTab).toBe('graph')
+    useUIStore.getState().toggleGraph()
+    expect(useUIStore.getState().graphOn).toBe(false)
+    expect(useUIStore.getState().rightTab).toBe('readout')
+  })
+})

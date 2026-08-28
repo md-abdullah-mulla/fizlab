@@ -2,7 +2,9 @@ import { emptyBody, type SceneSimulator } from '@/engine/physics/types'
 import { finiteOr, rad, rk4 } from '@/engine/physics/rk4'
 import type { EnergyState, VectorSet } from '@/types/scene'
 
-const PIVOT_Y = 3.2
+export function getPivotY(L: number): number {
+  return Math.max(0.4, L) + 0.7
+}
 
 export const pendulumSim: SceneSimulator = {
   kind: 'pendulum',
@@ -42,9 +44,10 @@ export const pendulumSim: SceneSimulator = {
 
   bodies(bag, params) {
     const L = Math.max(0.2, params.L ?? bag.scalars.L ?? 2.5)
+    const pivotY = getPivotY(L)
     const theta = bag.scalars.theta ?? 0
     const x = L * Math.sin(theta)
-    const y = PIVOT_Y - L * Math.cos(theta)
+    const y = pivotY - L * Math.cos(theta)
     const omega = bag.scalars.omega ?? 0
     const alpha = bag.scalars.alpha ?? 0
     const vt = L * omega
@@ -54,7 +57,7 @@ export const pendulumSim: SceneSimulator = {
         id: 'pivot',
         type: 'anchor',
         color: '#8b95a8',
-        position: [0, PIVOT_Y, 0],
+        position: [0, pivotY, 0],
         radius: 0.08,
         mass: 0,
       }),
@@ -92,7 +95,7 @@ export const pendulumSim: SceneSimulator = {
       T_large: Tlarge,
       v: Math.abs(L * omega),
       x: L * Math.sin(theta),
-      y: PIVOT_Y - L * Math.cos(theta),
+      y: getPivotY(L) - L * Math.cos(theta),
     }
   },
 
@@ -115,7 +118,7 @@ export const pendulumSim: SceneSimulator = {
     const theta = bag.scalars.theta ?? 0
     const omega = bag.scalars.omega ?? 0
     const x = L * Math.sin(theta)
-    const y = PIVOT_Y - L * Math.cos(theta)
+    const y = getPivotY(L) - L * Math.cos(theta)
     const vt = L * omega
     const bob: [number, number, number] = [x, y, 0]
     const weight: [number, number, number] = [0, -m * g, 0]
@@ -150,4 +153,4 @@ export const pendulumSim: SceneSimulator = {
   },
 }
 
-export const PENDULUM_PIVOT_Y = PIVOT_Y
+export const PENDULUM_PIVOT_Y = getPivotY(2.5)

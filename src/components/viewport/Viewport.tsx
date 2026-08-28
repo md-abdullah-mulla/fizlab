@@ -6,7 +6,7 @@ import { useUIStore } from '@/store/uiStore'
 import { fmt, fmtTime } from '@/lib/format'
 import { useT } from '@/hooks/useT'
 import { SPRING_WALL_X } from '@/engine/scenes/springMass'
-import { PENDULUM_PIVOT_Y } from '@/engine/scenes/pendulum'
+import { getPivotY } from '@/engine/scenes/pendulum'
 import { INCLINE_LEN } from '@/engine/scenes/inclinedPlane'
 import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
@@ -19,7 +19,7 @@ export function Viewport() {
   const time = useSimStore((s) => s.time)
   const derived = useSimStore((s) => s.derived)
   const fps = useSimStore((s) => s.fps)
-  const rev = useSimStore((s) => s.rev)
+  useSimStore((s) => s.rev)
   const kind = engine.scene.meta.id
   const cam = engine.scene.camera
 
@@ -44,7 +44,6 @@ export function Viewport() {
           shadow-mapSize-height={1024}
         />
         <SimLoop />
-        <CameraRig key={`${kind}-${rev}-${cam.position.join(',')}`} />
         <Grid
           infiniteGrid
           fadeDistance={40}
@@ -64,6 +63,7 @@ export function Viewport() {
         <Traces />
         <Vectors />
         <OrbitControls makeDefault enableDamping dampingFactor={0.08} />
+        <CameraRig sceneId={kind} />
       </Canvas>
       <div className="vp-hud">
         <div className="hud-pill">
@@ -124,14 +124,44 @@ function SimLoop() {
   return null
 }
 
-function CameraRig() {
-  const { camera } = useThree()
+function CameraRig({ sceneId }: { sceneId: string }) {
+  const { camera, controls } = useThree()
   const fitNonce = useUIStore((s) => s.fitNonce)
-  const cam = engine.scene.camera
+  const orbit = controls as unknown as { target: THREE.Vector3; update: () => void } | undefined
+
   useEffect(() => {
+    const cam = engine.scene.camera
     camera.position.set(...cam.position)
     camera.lookAt(...cam.target)
-  }, [camera, cam.position, cam.target, fitNonce])
+    if (orbit?.target) {
+      orbit.target.set(...cam.target)
+      orbit.update()
+    }
+  }, [camera, orbit, sceneId])
+
+  useEffect(() => {
+    if (fitNonce === 0) return
+    const box = new THREE.Box3()
+    for (const b of engine.getBodies()) {
+      box.expandByPoint(new THREE.Vector3(...b.position))
+    }
+    if (box.isEmpty()) return
+    const center = new THREE.Vector3()
+    const size = new THREE.Vector3()
+    box.getCenter(center)
+    box.getSize(size)
+    const radius = Math.max(size.length(), 2)
+    const dir = camera.position.clone().sub(center)
+    if (dir.lengthSq() < 1e-6) dir.set(1, 0.45, 1)
+    dir.normalize()
+    camera.position.copy(center).addScaledVector(dir, radius * 2.4)
+    camera.lookAt(center)
+    if (orbit?.target) {
+      orbit.target.copy(center)
+      orbit.update()
+    }
+  }, [camera, orbit, fitNonce])
+
   return null
 }
 
@@ -284,13 +314,19 @@ function PendulumRope() {
   useFrame(() => {
     const bob = engine.getBodies().find((b) => b.id === 'bob')
     if (!bob || !ref.current) return
-    const a = new THREE.Vector3(0, PENDULUM_PIVOT_Y, 0)
+    const L = engine.params.L ?? 2.5
+    const a = new THREE.Vector3(0, getPivotY(L), 0)
     const b = new THREE.Vector3(...bob.renderPosition)
     const mid = a.clone().add(b).multiplyScalar(0.5)
     const len = a.distanceTo(b)
     ref.current.position.copy(mid)
-    ref.current.scale.set(1, len, 1)
-    ref.current.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize())
+    ref.current.scale.set(1, Math.max(len, 0.05), 1)
+    const dir = b.clone().sub(a)
+    if (dir.lengthSq() < 1e-10) return
+    const n = dir.normalize()
+    const up = new THREE.Vector3(0, 1, 0)
+    if (n.y < -0.999) ref.current.quaternion.set(1, 0, 0, 0)
+    else ref.current.quaternion.setFromUnitVectors(up, n)
   })
   return (
     <mesh ref={ref}>
