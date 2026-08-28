@@ -6,6 +6,8 @@ Browser-based classroom studio: type a physics formula, bind it to a live 3D sce
 
 > Physics er sutro likhlei — oi sutro ta live 3D simulation hoye uthe jabe.
 
+**Tutorial (Bangla voice, ~1.5 min):** watch `FizLab-tutorial-bangla.mp4` in this repo, or after deploy: https://md-abdullah-mulla.github.io/fizlab/FizLab-tutorial-bangla.mp4
+
 ## How to start (3 steps)
 
 1. Pick a lab from the **Scene library** (left). Filter by HSC chapter if you want.
@@ -13,6 +15,8 @@ Browser-based classroom studio: type a physics formula, bind it to a live 3D sce
 3. Drag sliders — the 3D world, readout and graphs update together.
 
 Bangla UI: click **বাং / EN** in the title bar.
+
+**Phone / tablet:** the 3D view fills the screen. Bottom tabs — **3D · Labs · Sliders · Values** — open sheets. Pick a lab, it jumps back to 3D. Toolbar scrolls sideways. Sliders are large enough for a finger.
 
 ## Labs (HSC 1st + 2nd paper)
 

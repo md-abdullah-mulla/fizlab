@@ -46,6 +46,13 @@ export function TitleBar() {
           <div className="brand-sub">{t('app.tagline')}</div>
         </div>
       </div>
+      <button
+        className="chip mobile-menu-btn"
+        onClick={() => setMenu(menu ? null : 'file')}
+        title={t('mobile.menu')}
+      >
+        {t('mobile.menu')}
+      </button>
       <nav className="menubar">
         {(['file', 'edit', 'view', 'sim', 'help'] as const).map((id) => (
           <div key={id} style={{ position: 'relative' }}>
@@ -92,7 +99,7 @@ export function TitleBar() {
                   <>
                     {(['lecture', 'editing', 'analysis'] as const).map((w) => (
                       <button key={w} className="menu-item" onClick={() => { setWorkspace(w); setMenu(null) }}>
-                        {w} {workspace === w ? '✓' : ''}
+                        {t(`workspace.${w}`)} {workspace === w ? '✓' : ''}
                       </button>
                     ))}
                   </>

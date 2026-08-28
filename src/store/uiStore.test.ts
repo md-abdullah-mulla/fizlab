@@ -11,4 +11,12 @@ describe('uiStore', () => {
     expect(useUIStore.getState().graphOn).toBe(false)
     expect(useUIStore.getState().rightTab).toBe('readout')
   })
+
+  it('mobile sheet can open labs then close', () => {
+    useUIStore.setState({ mobilePanel: 'none' })
+    useUIStore.getState().setMobilePanel('labs')
+    expect(useUIStore.getState().mobilePanel).toBe('labs')
+    useUIStore.getState().setMobilePanel('none')
+    expect(useUIStore.getState().mobilePanel).toBe('none')
+  })
 })

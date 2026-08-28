@@ -182,6 +182,11 @@ export const dictionaries: Record<Locale, Record<string, string>> = {
     'common.yes': 'Yes',
     'common.no': 'No',
     'common.unitless': '—',
+    'mobile.view': '3D',
+    'mobile.labs': 'Labs',
+    'mobile.params': 'Sliders',
+    'mobile.values': 'Values',
+    'mobile.menu': 'Menu',
   },
   bn: {
     'app.name': 'ফিজল্যাব',
@@ -364,6 +369,11 @@ export const dictionaries: Record<Locale, Record<string, string>> = {
     'common.yes': 'হ্যাঁ',
     'common.no': 'না',
     'common.unitless': '—',
+    'mobile.view': '৩ডি',
+    'mobile.labs': 'ল্যাব',
+    'mobile.params': 'স্লাইডার',
+    'mobile.values': 'মান',
+    'mobile.menu': 'মেনু',
   },
 }
 

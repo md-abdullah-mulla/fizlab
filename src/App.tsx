@@ -1,5 +1,6 @@
 import { BootScreen } from '@/components/chrome/BootScreen'
 import { Onboarding } from '@/components/chrome/Onboarding'
+import { MobileNav } from '@/components/chrome/MobileNav'
 import { StatusBar } from '@/components/chrome/StatusBar'
 import { TitleBar } from '@/components/chrome/TitleBar'
 import { Toolbar } from '@/components/chrome/Toolbar'
@@ -26,6 +27,7 @@ export default function App() {
   const setMenu = useUIStore((s) => s.setMenu)
   const left = useUIStore((s) => s.leftWidth)
   const right = useUIStore((s) => s.rightWidth)
+  const mobilePanel = useUIStore((s) => s.mobilePanel)
 
   useHotkeys()
 
@@ -80,9 +82,10 @@ export default function App() {
       data-present={presentation || undefined}
       data-explore={exploreMode || undefined}
       data-workspace={workspace}
+      data-sheet={mobilePanel}
       style={{ ['--left' as string]: presentation ? '0px' : `${left}px`, ['--right' as string]: presentation ? '0px' : `${right}px` }}
       onMouseDown={(e) => {
-        if (!(e.target as HTMLElement).closest('.menubar')) setMenu(null)
+        if (!(e.target as HTMLElement).closest('.menubar, .mobile-menu-btn')) setMenu(null)
       }}
     >
       <TitleBar />
@@ -94,6 +97,14 @@ export default function App() {
       </div>
       {!presentation && <Timeline />}
       <StatusBar />
+      <MobileNav />
+      {mobilePanel !== 'none' && !presentation && (
+        <button
+          className="sheet-backdrop"
+          aria-label="Close panel"
+          onClick={() => useUIStore.getState().setMobilePanel('none')}
+        />
+      )}
       <Onboarding />
       <Modals />
       <Toasts />

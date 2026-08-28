@@ -5,6 +5,11 @@ import type { FormulaMode, Locale, Theme, WorkspaceId } from '@/types/scene'
 export type ModalId = 'quiz' | 'worksheet' | 'shortcuts' | 'about' | 'export' | null
 export type LeftTab = 'scenes' | 'formula' | 'sliders'
 export type RightTab = 'readout' | 'graph' | 'equations' | 'inspector'
+export type MobilePanel = 'none' | 'labs' | 'params' | 'values'
+
+export function isCompactUi() {
+  return typeof window !== 'undefined' && window.matchMedia('(max-width: 980px)').matches
+}
 
 export interface Toast {
   id: number
@@ -41,6 +46,7 @@ interface UIState {
   exploreMode: boolean
   chapterId: string
   sceneQuery: string
+  mobilePanel: MobilePanel
   setLocale: (locale: Locale) => void
   setTheme: (theme: Theme) => void
   toggleTheme: () => void
@@ -74,6 +80,7 @@ interface UIState {
   setExplore: (v: boolean) => void
   setChapterId: (id: string) => void
   setSceneQuery: (q: string) => void
+  setMobilePanel: (p: MobilePanel) => void
 }
 
 let toastSeq = 1
@@ -110,13 +117,14 @@ export const useUIStore = create<UIState>()(
       exploreMode: false,
       chapterId: 'all',
       sceneQuery: '',
+      mobilePanel: 'none',
       setLocale: (locale) => set({ locale }),
       setTheme: (theme) => set({ theme }),
       toggleTheme: () => set({ theme: get().theme === 'dark' ? 'light' : 'dark' }),
       toggleLocale: () => set({ locale: get().locale === 'en' ? 'bn' : 'en' }),
       setWorkspace: (workspace) => set({ workspace }),
-      setPresentation: (presentation) => set({ presentation, modal: null, menu: null }),
-      togglePresentation: () => set({ presentation: !get().presentation, modal: null, menu: null }),
+      setPresentation: (presentation) => set({ presentation, modal: null, menu: null, mobilePanel: 'none' }),
+      togglePresentation: () => set({ presentation: !get().presentation, modal: null, menu: null, mobilePanel: 'none' }),
       setAnnotate: (annotate) => set({ annotate }),
       setLaser: (laser) => set({ laser }),
       toggleVectors: () => set({ vectorsOn: !get().vectorsOn }),
@@ -152,6 +160,7 @@ export const useUIStore = create<UIState>()(
       setExplore: (exploreMode) => set({ exploreMode }),
       setChapterId: (chapterId) => set({ chapterId }),
       setSceneQuery: (sceneQuery) => set({ sceneQuery }),
+      setMobilePanel: (mobilePanel) => set({ mobilePanel }),
     }),
     {
       name: 'fizlab-ui',

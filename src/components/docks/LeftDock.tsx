@@ -5,7 +5,7 @@ import { CHAPTERS, HINTS } from '@/engine/curriculum'
 import { useT } from '@/hooks/useT'
 import { fmt, sliderDigits } from '@/lib/format'
 import { useSimStore } from '@/store/simStore'
-import { useUIStore } from '@/store/uiStore'
+import { isCompactUi, useUIStore } from '@/store/uiStore'
 import { useState, type ReactNode } from 'react'
 
 export function LeftDock() {
@@ -87,7 +87,14 @@ function SceneCard({
 }) {
   const doc = PRESET_SCENES[id]
   return (
-    <button className="scene-card" data-on={active} onClick={() => engine.loadKind(id)}>
+    <button
+      className="scene-card"
+      data-on={active}
+      onClick={() => {
+        engine.loadKind(id)
+        if (isCompactUi()) useUIStore.getState().setMobilePanel('none')
+      }}
+    >
       <div className="scene-thumb">
         <Thumb kind={id} />
       </div>
