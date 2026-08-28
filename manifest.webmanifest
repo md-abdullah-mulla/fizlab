@@ -1,0 +1,18 @@
+{
+  "name": "FizLab — 3D Physics Simulation Studio",
+  "short_name": "FizLab",
+  "description": "Formula to live 3D physics simulation. Classroom-ready, works offline.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b0c10",
+  "theme_color": "#0b0c10",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
