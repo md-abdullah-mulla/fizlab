@@ -325,12 +325,32 @@ export function generateQuiz(kind: SceneKind, params: Record<string, number>): Q
       mcq('ck-p', 'Instantaneous power is', 'তাৎক্ষণিক ক্ষমতা', 'P = V I', 'P = V I', [['P = V / I', 'P = V / I'], ['P = I − V', 'P = I − V'], ['P = R', 'P = R']], 'Electrical power into the circuit.', 'বর্তনীতে তড়িৎ ক্ষমতা।', seed + 3),
     ]
   }
-  if (kind === 'wave' || kind === 'orbit' || kind === 'vectorAdd' || kind === 'buoyancy') {
-    const label = kind
+  if (kind === 'wave') {
     return [
-      mcq(`${label}-1`, 'This lab is meant to be explored with sliders.', 'স্লাইডার ঘুরিয়ে এই ল্যাবটা ঘুরে দেখো।', 'True', 'সত্য', [['False', 'মিথ্যা'], ['Only in space', 'শুধু মহাকাশে'], ['Never', 'কখনো না']], 'Play, then change one variable at a time.', 'চালাও, তারপর একবারে একটা চলক বদলাও।', seed + 1),
-      mcq(`${label}-2`, 'Graphs update', 'গ্রাফ আপডেট হয়', 'live, as the sim runs', 'সিম চললেই লাইভ', [['only after export', 'শুধু এক্সপোর্টের পর'], ['never', 'কখনো না'], ['once a day', 'দিনে একবার']], 'The graph panel samples every physics tick.', 'গ্রাফ প্রতি পদার্থ-টিক নমুনা নেয়।', seed + 2),
-      mcq(`${label}-3`, 'A good experiment changes', 'ভালো পরীক্ষা বদলায়', 'one variable at a time', 'একবারে একটি চলক', [['all sliders at once', 'সব স্লাইডার একসাথে'], ['nothing', 'কিছু না'], ['only the camera', 'শুধু ক্যামেরা']], 'Then you can see cause and effect.', 'তখন কারণ-প্রভাব ধরা যায়।', seed + 3),
+      mcq('wv-lam', 'For a string fixed at both ends, the nth harmonic has wavelength', 'দুই প্রান্ত বাঁধা দড়িতে n-তম হারমোনিকের তরঙ্গদৈর্ঘ্য', '2L / n', '2L / n', [['L / n', 'L / n'], ['n L / 2', 'n L / 2'], ['2 n L', '2 n L']], 'n half-wavelengths fit in L, so λ = 2L/n.', 'L-এ nটি অর্ধ-তরঙ্গ ধরে, তাই λ = 2L/n।', seed + 1),
+      mcq('wv-node', 'A node on a standing wave is a point that', 'স্থির তরঙ্গের নোড এমন বিন্দু যেখানে', 'does not move', 'নড়ে না', [['has maximum amplitude', 'বিস্তার সর্বোচ্চ'], ['travels with the wave', 'তরঙ্গের সাথে যায়'], ['is always at the antinode', 'সবসময় অ্যান্টিনোডে'],], 'Displacement stays zero at a node.', 'নোডে সরণ শূন্য থাকে।', seed + 2),
+      mcq('wv-v', 'Wave speed on the string is', 'দড়িতে তরঙ্গের বেগ', 'f λ', 'f λ', [['f / λ', 'f / λ'], ['λ / f', 'λ / f'], ['f + λ', 'f + λ']], 'v = fλ for any harmonic.', 'যেকোনো হারমোনিকে v = fλ।', seed + 3),
+    ]
+  }
+  if (kind === 'orbit') {
+    return [
+      mcq('or-v', 'Circular-orbit speed is', 'বৃত্তাকার কক্ষের বেগ', '√(GM / r)', '√(GM / r)', [['GM / r', 'GM / r'], ['GM r', 'GM r'], ['√(G r / M)', '√(G r / M)']], 'Centripetal a = v²/r equals GM/r².', 'কেন্দ্রমুখী a = v²/r এবং GM/r² সমান।', seed + 1),
+      mcq('or-slow', 'If the planet is too slow for its radius it will', 'বেগ কম হলে গ্রহ', 'fall inward', 'ভিতরে পড়ে', [['escape immediately', 'সঙ্গে সঙ্গে ছুটে যায়'], ['stop in place', 'জায়গায় থেমে যায়'], ['grow mass', 'ভর বাড়ায়']], 'Gravity then exceeds the needed centripetal force.', 'মহাকর্ষ তখন দরকারি কেন্দ্রমুখী বলের চেয়ে বেশি।', seed + 2),
+      mcq('or-kep', "Kepler's 3rd law says T² is proportional to", 'কেপলারের তৃতীয় সূত্র: T² সমানুপাতিক', 'r³', 'r³', [['r', 'r'], ['r²', 'r²'], ['1/r', '1/r']], 'T = 2π √(r³ / GM) so T² ∝ r³.', 'T = 2π √(r³ / GM) তাই T² ∝ r³।', seed + 3),
+    ]
+  }
+  if (kind === 'vectorAdd') {
+    return [
+      mcq('va-90', 'If A ⊥ B, the resultant magnitude is', 'A ⊥ B হলে লব্ধির মান', '√(A² + B²)', '√(A² + B²)', [['A + B', 'A + B'], ['A − B', 'A − B'], ['A B', 'A B']], 'cos 90° = 0, so R² = A² + B².', 'cos 90° = 0, তাই R² = A² + B²।', seed + 1),
+      mcq('va-0', 'When θ = 0° the vectors', 'θ = ০° হলে ভেক্টর দুটো', 'add in a straight line', 'এক সরলরেখায় যোগ হয়', [['cancel completely', 'পুরোপুরি কাটে'], ['are always equal', 'সবসময় সমান'], ['become scalars', 'স্কেলার হয়ে যায়']], 'R = A + B when they are parallel.', 'সমান্তরাল হলে R = A + B।', seed + 2),
+      mcq('va-180', 'When θ = 180° and A = B, the resultant is', 'θ = ১৮০° এবং A = B হলে লব্ধি', 'zero', 'শূন্য', [['2A', '2A'], ['A', 'A'], ['infinite', 'অসীম']], 'Equal-and-opposite vectors cancel.', 'সমান ও বিপরীত ভেক্টর কাটে।', seed + 3),
+    ]
+  }
+  if (kind === 'buoyancy') {
+    return [
+      mcq('by-float', 'A block floats when its density is', 'ব্লক ভাসে যখন তার ঘনত্ব', 'less than the fluid', 'তরলের চেয়ে কম', [['greater than the fluid', 'তরলের চেয়ে বেশি'], ['exactly zero', 'ঠিক শূন্য'], ['equal to g', 'g-এর সমান']], 'Then weight < maximum buoyant force.', 'তখন ওজন সর্বোচ্চ উচ্ছ্বাসের চেয়ে কম।', seed + 1),
+      mcq('by-arch', "Archimedes’ principle: buoyant force equals", 'আর্কিমিডিস: উচ্ছ্বাস সমান', 'weight of displaced fluid', 'অপসারিত তরলের ওজন', [['weight of the block', 'ব্লকের ওজন'], ['ρ of air only', 'শুধু বাতাসের ρ'], ['mass × v', 'ভর × v']], 'F_b = ρ_fluid V_sub g.', 'F_b = ρ_fluid V_sub g।', seed + 2),
+      mcq('by-sink', 'If block density > fluid density the block', 'ব্লকের ঘনত্ব তরলের চেয়ে বেশি হলে', 'sinks', 'ডুবে', [['hovers in air', 'বাতাসে ভাসে'], ['becomes massless', 'ভরহীন হয়'], ['boils the fluid', 'তরল ফুটায়']], 'Weight exceeds the fully submerged buoyancy.', 'পূর্ণ নিমজ্জিত উচ্ছ্বাসের চেয়ে ওজন বেশি।', seed + 3),
     ]
   }
 

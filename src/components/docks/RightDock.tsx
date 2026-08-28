@@ -43,17 +43,51 @@ function ValueReadout() {
   const energy = useSimStore((s) => s.energy)
   const time = useSimStore((s) => s.time)
   useSimStore((s) => s.rev)
+  const skip = new Set(['t', 'landed', 'ux', 'uy', 'emitting', 'floats', 'tir', 'x', 'y', 'v'])
+  const units: Record<string, string> = {
+    T: 's',
+    R: 'm',
+    F: 'N',
+    I: 'A',
+    Q: 'C',
+    P: 'W',
+    tau: 's',
+    KE: 'eV',
+    E: 'eV',
+    W: 'eV',
+    lambda: 'm',
+    a: 'm/s²',
+    s: 'm',
+    omega: 'rad/s',
+    ang: '°',
+    theta: '°',
+    theta2: '°',
+    crit: '°',
+    r: 'm',
+    h: 'm',
+    n: '',
+    f: '',
+    f0: '',
+    V: 'V',
+    C: 'F',
+    n1: '',
+    n2: '',
+  }
   const cells: { k: string; v: number; unit: string }[] = [
     { k: t('readout.time'), v: time, unit: 's' },
     { k: 'x', v: derived.x ?? 0, unit: 'm' },
     { k: 'y', v: derived.y ?? 0, unit: '' },
     { k: 'v', v: derived.v ?? 0, unit: 'm/s' },
+  ]
+  for (const [k, v] of Object.entries(derived)) {
+    if (skip.has(k) || typeof v !== 'number' || !Number.isFinite(v)) continue
+    cells.push({ k, v, unit: units[k] ?? '' })
+  }
+  cells.push(
     { k: t('readout.ke'), v: energy.ke, unit: 'J' },
     { k: t('readout.pe'), v: energy.pe + energy.elastic, unit: 'J' },
     { k: t('readout.total'), v: energy.total, unit: 'J' },
-  ]
-  if (derived.T != null) cells.splice(1, 0, { k: 'T', v: derived.T, unit: 's' })
-  if (derived.R != null) cells.push({ k: 'R', v: derived.R, unit: 'm' })
+  )
   const maxE = Math.max(energy.total, energy.ke, energy.pe + energy.elastic, 1e-6)
   return (
     <div>
@@ -170,6 +204,7 @@ function paintGraph(canvas: HTMLCanvasElement) {
 
 function EquationPanel() {
   const t = useT()
+  const locale = useUIStore((s) => s.locale)
   useSimStore((s) => s.rev)
   return (
     <div>
@@ -177,7 +212,9 @@ function EquationPanel() {
       {engine.scene.formulas.map((f) => (
         <div key={f.id} style={{ marginBottom: 12 }}>
           <KatexView latex={f.latex} />
-          {f.description && <div style={{ color: 'var(--muted)', fontSize: 12 }}>{f.description}</div>}
+          {(locale === 'bn' ? f.descriptionBn || f.description : f.description) && (
+            <div style={{ color: 'var(--muted)', fontSize: 12 }}>{locale === 'bn' ? f.descriptionBn || f.description : f.description}</div>
+          )}
         </div>
       ))}
     </div>

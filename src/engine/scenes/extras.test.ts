@@ -59,6 +59,23 @@ describe('expanded labs', () => {
     expect(e.getDerived().a).toBeCloseTo(8, 5)
   })
 
+  it('Coulomb sliders are in µC, force in newtons', () => {
+    const e = new SimulationEngine('coulomb')
+    e.setParam('q1', 2)
+    e.setParam('q2', -2)
+    e.setParam('r', 1)
+    const F = (8.99e9 * 2e-6 * -2e-6) / 1
+    expect(e.getDerived().F).toBeCloseTo(F, 6)
+  })
+
+  it('vector-add formula treats the θ slider as degrees', () => {
+    const e = new SimulationEngine('vectorAdd')
+    e.setParam('a', 3)
+    e.setParam('b', 4)
+    e.setParam('theta', 90)
+    expect(e.formulaValue).toBeCloseTo(5, 5)
+  })
+
   it('every scene has 3 quiz items and a hint', () => {
     for (const id of SCENE_ORDER) {
       const q = generateQuiz(id, {})

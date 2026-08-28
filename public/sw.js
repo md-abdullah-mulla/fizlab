@@ -1,5 +1,5 @@
 /* FizLab service worker — cache-first for app shell, network-first for others */
-const CACHE = 'fizlab-v1'
+const CACHE = 'fizlab-v2'
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -30,7 +30,7 @@ self.addEventListener('fetch', (event) => {
           }
           return res
         })
-        .catch(() => cached || caches.match('/index.html'))
+        .catch(() => cached || caches.match('./index.html'))
       return cached || fetched
     }),
   )

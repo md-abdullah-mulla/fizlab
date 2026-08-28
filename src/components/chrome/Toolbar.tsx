@@ -105,7 +105,7 @@ export function Toolbar() {
           <IconFit />
         </button>
         <button className="icon-btn" data-on={perfMode} title={t('toolbar.perf')} onClick={() => useUIStore.getState().togglePerf()}>
-          PERF
+          {t('toolbar.perfShort')}
         </button>
         <button
           className="icon-btn"
@@ -113,7 +113,7 @@ export function Toolbar() {
           title={t('toolbar.ghost')}
           onClick={() => useUIStore.getState().toggleGhost()}
         >
-          GHOST
+          {t('toolbar.ghostShort')}
         </button>
         <button
           className="icon-btn"
@@ -125,7 +125,7 @@ export function Toolbar() {
             if (on) syncTwin(engine.scene.meta.id, engine.params)
           }}
         >
-          TWIN
+          {t('toolbar.twinShort')}
         </button>
         <button
           className="icon-btn"
@@ -134,13 +134,13 @@ export function Toolbar() {
             const url = shareUrl(exploreMode)
             try {
               await navigator.clipboard.writeText(url)
-              toast(t('copy.done'))
+              toast(t('copy.share'))
             } catch {
               toast(url)
             }
           }}
         >
-          SHARE
+          {t('toolbar.shareShort')}
         </button>
         <button
           className="icon-btn"
@@ -148,7 +148,7 @@ export function Toolbar() {
           title={t('toolbar.explore')}
           onClick={() => useUIStore.getState().setExplore(!exploreMode)}
         >
-          EXPLORE
+          {t('toolbar.exploreShort')}
         </button>
       </div>
     </div>

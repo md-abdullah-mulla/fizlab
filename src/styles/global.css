@@ -63,7 +63,7 @@ code, .mono { font-family: var(--mono); }
 .app {
   height: 100dvh;
   display: grid;
-  grid-template-rows: var(--title) var(--tool) 1fr var(--time) var(--status);
+  grid-template-rows: var(--title) minmax(var(--tool), auto) 1fr var(--time) var(--status);
   background: var(--bg-0);
 }
 .app[data-present='true'] {
@@ -469,6 +469,20 @@ input[type='range']::-webkit-slider-thumb {
   padding: 6px 10px;
   font-size: 12px;
   font-family: var(--mono);
+}
+.hud-scene {
+  font-family: var(--font);
+  font-weight: 650;
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.hud-scene small {
+  font-weight: 500;
+  font-size: 10px;
+  color: var(--accent-2);
+  letter-spacing: 0.02em;
 }
 .legend {
   display: flex;

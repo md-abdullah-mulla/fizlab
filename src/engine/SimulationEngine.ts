@@ -167,9 +167,10 @@ export class SimulationEngine {
       return
     }
     const derived = this.sim().derived(this.bag, this.params)
+    // Sliders store angles in degrees; math.js sin/cos expect radians.
+    // Never treat derived.theta (often already in degrees) as radians.
     const thetaDeg = this.params.theta ?? 0
-    const thetaRad =
-      typeof derived.theta === 'number' ? derived.theta : (thetaDeg * Math.PI) / 180
+    const thetaRad = (thetaDeg * Math.PI) / 180
     const scope: Record<string, number> = {
       ...this.params,
       ...derived,
@@ -177,6 +178,9 @@ export class SimulationEngine {
       pi: Math.PI,
       thetaDeg,
       theta: thetaRad,
+    }
+    if (typeof derived.theta2 === 'number') {
+      scope.theta2 = (derived.theta2 * Math.PI) / 180
     }
     try {
       this.formulaValue = evaluateParsed(this.formula, scope)

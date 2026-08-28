@@ -111,8 +111,8 @@ function WorksheetBody() {
       <table>
         <thead>
           <tr>
-            <th>Param</th>
-            <th>Value</th>
+            <th>{t('worksheet.param')}</th>
+            <th>{t('worksheet.value')}</th>
           </tr>
         </thead>
         <tbody>
@@ -126,11 +126,13 @@ function WorksheetBody() {
           ))}
         </tbody>
       </table>
-      <p>Name: _____________  Class: _____________  Date: _____________</p>
+      <p>
+        {t('worksheet.name')}: _____________ {t('worksheet.class')}: _____________ {t('worksheet.date')}: _____________
+      </p>
       <ol>
-        <li>Record the live values at t = 1 s, 2 s and 3 s.</li>
-        <li>How does doubling the key parameter change the graph?</li>
-        <li>Write the formula and substitute today’s numbers.</li>
+        <li>{t('worksheet.q1')}</li>
+        <li>{t('worksheet.q2')}</li>
+        <li>{t('worksheet.q3')}</li>
       </ol>
       <div className="modal-actions">
         <button className="btn" onClick={() => useUIStore.getState().setModal(null)}>

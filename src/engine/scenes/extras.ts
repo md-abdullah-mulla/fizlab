@@ -394,12 +394,12 @@ export const coulombSim: SceneSimulator = {
     return { scalars: { x1: -sep / 2, x2: sep / 2, F: 0 }, flags: {} }
   },
   step(bag, p) {
-    const q1 = p.q1 ?? 2
-    const q2 = p.q2 ?? -2
+    const q1 = (p.q1 ?? 2) * 1e-6
+    const q2 = (p.q2 ?? -2) * 1e-6
     const r = Math.max(0.4, p.r ?? 2.4)
     bag.scalars.x1 = -r / 2
     bag.scalars.x2 = r / 2
-    bag.scalars.F = (K_E * q1 * q2) / (r * r) / 1e9
+    bag.scalars.F = (K_E * q1 * q2) / (r * r)
     bag.scalars.x = r
     bag.scalars.v = bag.scalars.F
   },
@@ -412,25 +412,27 @@ export const coulombSim: SceneSimulator = {
     ]
   },
   derived(_b, p) {
-    const q1 = p.q1 ?? 2
-    const q2 = p.q2 ?? -2
+    const q1u = p.q1 ?? 2
+    const q2u = p.q2 ?? -2
+    const q1 = q1u * 1e-6
+    const q2 = q2u * 1e-6
     const r = Math.max(0.4, p.r ?? 2.4)
     const F = (K_E * q1 * q2) / (r * r)
-    return { F, r, q1, q2, E: (K_E * q1) / (r * r) }
+    return { F, r, q1: q1u, q2: q2u, E: (K_E * q1) / (r * r) }
   },
   energy: () => E0(),
   vectors(bag, _p) {
     const F = bag.scalars.F ?? 0
     const sign = F >= 0 ? 1 : -1
     return [
-      vec([bag.scalars.x1 ?? -1, 0.4, 0], [{ name: 'F', nameBn: 'F', color: '#ffb020', vec: [-sign, 0, 0] }]),
-      vec([bag.scalars.x2 ?? 1, 0.4, 0], [{ name: 'F', nameBn: 'F', color: '#ffb020', vec: [sign, 0, 0] }]),
+      vec([bag.scalars.x1 ?? -1, 0.4, 0], [{ name: 'F', nameBn: 'F', color: '#ffb020', vec: [-sign * 2.2, 0, 0] }]),
+      vec([bag.scalars.x2 ?? 1, 0.4, 0], [{ name: 'F', nameBn: 'F', color: '#ffb020', vec: [sign * 2.2, 0, 0] }]),
     ]
   },
   graphValues(bag, p) {
     const d = coulombSim.derived(bag, p)
     const F = d.F ?? 0
-    return { x: d.r ?? 0, y: F / 1e9, v: d.q1 ?? 0, a: d.q2 ?? 0, ke: 0, pe: 0, energy: F / 1e9 }
+    return { x: d.r ?? 0, y: F, v: d.q1 ?? 0, a: d.q2 ?? 0, ke: 0, pe: 0, energy: F }
   },
 }
 

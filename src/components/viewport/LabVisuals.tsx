@@ -14,10 +14,18 @@ export function LabVisuals() {
     <>
       {kind === 'wave' && <WaveString />}
       {kind === 'atwood' && <AtwoodRopes />}
-      {kind === 'refraction' && <RefractionRays />}
+      {kind === 'refraction' && (
+        <>
+          <RefractionMedia />
+          <RefractionRays />
+        </>
+      )}
       {kind === 'bohr' && <BohrRings />}
       {kind === 'buoyancy' && <Water />}
       {kind === 'circular' && <OrbitRing />}
+      {kind === 'circuit' && <CircuitKit />}
+      {kind === 'photoelectric' && <PhotoBeam />}
+      {kind === 'orbit' && <StarGlow />}
       {ghostOn && kind === 'projectile' && <GhostParabola />}
       {twinOn && <TwinGhost />}
     </>
@@ -111,6 +119,68 @@ function setSeg(line: THREE.Line, a: number[], b: number[]) {
   line.geometry.setFromPoints([new THREE.Vector3(a[0], a[1], a[2]), new THREE.Vector3(b[0], b[1], b[2])])
 }
 
+function RefractionMedia() {
+  return (
+    <>
+      <mesh position={[0, -2.05, 0]}>
+        <boxGeometry args={[8, 4, 4.2]} />
+        <meshStandardMaterial color="#16324f" transparent opacity={0.42} />
+      </mesh>
+      <mesh position={[0, 2.05, 0]}>
+        <boxGeometry args={[8, 4, 4.2]} />
+        <meshStandardMaterial color="#8ec8ff" transparent opacity={0.07} />
+      </mesh>
+    </>
+  )
+}
+
+function CircuitKit() {
+  const light = useRef<THREE.PointLight>(null)
+  useFrame(() => {
+    const I = Math.abs(engine.getDerived().I ?? 0)
+    if (light.current) light.current.intensity = Math.min(5, 0.3 + I * 2.2)
+  })
+  return (
+    <>
+      <pointLight ref={light} position={[1.6, 0.55, 0]} color="#ffb020" intensity={1.2} distance={7} />
+      <mesh position={[0, 0.92, 0]}>
+        <boxGeometry args={[3.2, 0.035, 0.035]} />
+        <meshStandardMaterial color="#c5ccd8" metalness={0.55} roughness={0.3} />
+      </mesh>
+      <mesh position={[0, 0.18, 0]}>
+        <boxGeometry args={[3.2, 0.035, 0.035]} />
+        <meshStandardMaterial color="#c5ccd8" metalness={0.55} roughness={0.3} />
+      </mesh>
+      <mesh position={[-1.6, 0.55, 0]}>
+        <boxGeometry args={[0.035, 0.74, 0.035]} />
+        <meshStandardMaterial color="#c5ccd8" metalness={0.55} roughness={0.3} />
+      </mesh>
+      <mesh position={[1.6, 0.35, 0]}>
+        <boxGeometry args={[0.035, 0.34, 0.035]} />
+        <meshStandardMaterial color="#c5ccd8" metalness={0.55} roughness={0.3} />
+      </mesh>
+    </>
+  )
+}
+
+function PhotoBeam() {
+  const line = useMemo(
+    () => new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: '#ffb020' })),
+    [],
+  )
+  useFrame(() => {
+    const emitting = (engine.getDerived().emitting ?? 0) > 0
+    const mat = line.material as THREE.LineBasicMaterial
+    mat.color.set(emitting ? '#ffb020' : '#5c6478')
+    setSeg(line, [-2.4, 2.4, 0], [0, 0.22, 0])
+  })
+  return <primitive object={line} />
+}
+
+function StarGlow() {
+  return <pointLight position={[0, 0.4, 0]} color="#ffb020" intensity={2.4} distance={10} />
+}
+
 function BohrRings() {
   const n = Math.max(1, Math.round(engine.params.n ?? 2))
   return (
@@ -138,10 +208,14 @@ function Water() {
 }
 
 function OrbitRing() {
-  const r = engine.params.r ?? 2.2
+  const mesh = useRef<THREE.Mesh>(null)
+  useFrame(() => {
+    const r = Math.max(0.3, engine.params.r ?? 2.2)
+    if (mesh.current) mesh.current.scale.set(r, r, r)
+  })
   return (
-    <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0.18, 0]}>
-      <torusGeometry args={[r, 0.015, 8, 64]} />
+    <mesh ref={mesh} rotation={[Math.PI / 2, 0, 0]} position={[0, 0.18, 0]}>
+      <torusGeometry args={[1, 0.012, 8, 64]} />
       <meshBasicMaterial color="#2a4a44" />
     </mesh>
   )

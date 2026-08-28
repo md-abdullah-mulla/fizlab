@@ -120,10 +120,10 @@ export function TitleBar() {
       </nav>
       <div className="title-right">
         <button className="chip" onClick={() => setWorkspace(workspace === 'lecture' ? 'analysis' : workspace === 'analysis' ? 'editing' : 'lecture')}>
-          {workspace}
+          {t(`workspace.${workspace}`)}
         </button>
         <button className="chip" data-on="true" onClick={toggleTheme} title={t('toolbar.theme')}>
-          {theme === 'dark' ? 'Dark' : 'Light'}
+          {theme === 'dark' ? t('theme.dark') : t('theme.light')}
         </button>
         <button className="chip" data-on="true" onClick={toggleLocale} title={t('toolbar.lang')}>
           {locale === 'bn' ? 'বাং' : 'EN'}

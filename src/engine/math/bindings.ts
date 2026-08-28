@@ -335,7 +335,7 @@ const INITIAL_BY_SCENE: Record<SceneKind, Set<string>> = {
   atwood: new Set(),
   vectorAdd: new Set(),
   circular: new Set(),
-  orbit: new Set(['r']),
+  orbit: new Set(['r', 'M']),
   wave: new Set(),
   coulomb: new Set(),
   circuit: new Set(['V', 'C']),

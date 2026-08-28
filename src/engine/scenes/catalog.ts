@@ -315,4 +315,8 @@ export const FORMULA_LIBRARY: {
   { id: 'snell', raw: 'n1*sin(theta)=n2*sin(theta2)', latex: 'n_1\\sin\\theta_1=n_2\\sin\\theta_2', topic: 'Optics', topicBn: 'আলো', scene: 'refraction' },
   { id: 'photo', raw: 'KE = h*f - W', latex: 'K = hf-\\phi', topic: 'Modern', topicBn: 'আধুনিক', scene: 'photoelectric' },
   { id: 'bohr', raw: 'E = -13.6/n^2', latex: 'E_n=-13.6/n^{2}', topic: 'Atom', topicBn: 'পরমাণু', scene: 'bohr' },
+  { id: 'vec-R', raw: 'R = sqrt(a^2 + b^2 + 2*a*b*cos(theta))', latex: 'R=\\\\sqrt{a^{2}+b^{2}+2ab\\\\cos\\\\theta}', topic: 'Vectors', topicBn: 'ভেক্টর', scene: 'vectorAdd' },
+  { id: 'orbit-v', raw: 'v = sqrt(G*M/r)', latex: 'v=\\\\sqrt{GM/r}', topic: 'Gravitation', topicBn: 'মহাকর্ষ', scene: 'orbit' },
+  { id: 'wave-lam', raw: 'lambda = 2*L/n', latex: '\\\\lambda=2L/n', topic: 'Waves', topicBn: 'তরঙ্গ', scene: 'wave' },
+  { id: 'buoy', raw: 'F = rho * V * g', latex: 'F_b=\\\\rho V g', topic: 'Fluids', topicBn: 'তরল', scene: 'buoyancy' },
 ]

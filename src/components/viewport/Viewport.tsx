@@ -18,12 +18,25 @@ import { syncTwin, twinEngine } from '@/engine/twin'
 export function Viewport() {
   const t = useT()
   const perf = useUIStore((s) => s.perfMode)
+  const locale = useUIStore((s) => s.locale)
   const time = useSimStore((s) => s.time)
   const derived = useSimStore((s) => s.derived)
   const fps = useSimStore((s) => s.fps)
   useSimStore((s) => s.rev)
   const kind = engine.scene.meta.id
   const cam = engine.scene.camera
+  const meta = engine.scene.meta
+  const hudBits = [`t ${fmtTime(time)}`, `${fmt(fps, 0)} FPS`]
+  if (derived.T != null) hudBits.push(`T ${fmt(derived.T, 2)} s`)
+  if (derived.R != null) hudBits.push(`R ${fmt(derived.R, 2)}`)
+  if (derived.F != null) hudBits.push(`F ${fmt(derived.F)} N`)
+  if (derived.I != null) hudBits.push(`I ${fmt(derived.I)} A`)
+  if (derived.KE != null) hudBits.push(`KE ${fmt(derived.KE)} eV`)
+  if (derived.E != null && kind === 'bohr') hudBits.push(`E ${fmt(derived.E)} eV`)
+  if (derived.theta2 != null) hudBits.push(`θ₂ ${fmt(derived.theta2, 1)}°`)
+  if (derived.lambda != null) hudBits.push(`λ ${fmt(derived.lambda, 2)} m`)
+  if (derived.tir === 1) hudBits.push('TIR')
+  if (derived.emitting === 0) hudBits.push(locale === 'bn' ? 'কাটঅফের নিচে' : 'below cutoff')
 
   return (
     <div className="viewport">
@@ -69,11 +82,11 @@ export function Viewport() {
         <CameraRig sceneId={kind} />
       </Canvas>
       <div className="vp-hud">
-        <div className="hud-pill">
-          t {fmtTime(time)} · {fmt(fps, 0)} FPS
-          {derived.T != null ? ` · T ${fmt(derived.T, 2)} s` : ''}
-          {derived.R != null ? ` · R ${fmt(derived.R, 2)} m` : ''}
+        <div className="hud-pill hud-scene">
+          {locale === 'bn' ? meta.nameBn : meta.name}
+          <small>{meta.curriculum}</small>
         </div>
+        <div className="hud-pill">{hudBits.join(' · ')}</div>
         <div className="hud-pill legend">
           <span>
             <i className="sw" style={{ background: '#5cff8d' }} /> {t('vector.velocity')}
