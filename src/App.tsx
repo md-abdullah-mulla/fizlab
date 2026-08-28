@@ -10,7 +10,8 @@ import { Modals } from '@/components/modals/Modals'
 import { Timeline } from '@/components/timeline/Timeline'
 import { Viewport } from '@/components/viewport/Viewport'
 import { engine } from '@/engine/SimulationEngine'
-import { loadLast, persistLast } from '@/engine/serialize'
+import { isSceneKind, loadLast, persistLast } from '@/engine/serialize'
+import { readShareFromLocation } from '@/engine/share'
 import { useHotkeys } from '@/hooks/useHotkeys'
 import { useUIStore } from '@/store/uiStore'
 import { useEffect, useLayoutEffect } from 'react'
@@ -20,6 +21,7 @@ export default function App() {
   const theme = useUIStore((s) => s.theme)
   const locale = useUIStore((s) => s.locale)
   const presentation = useUIStore((s) => s.presentation)
+  const exploreMode = useUIStore((s) => s.exploreMode)
   const workspace = useUIStore((s) => s.workspace)
   const setMenu = useUIStore((s) => s.setMenu)
   const left = useUIStore((s) => s.leftWidth)
@@ -42,6 +44,12 @@ export default function App() {
   }, [])
 
   useLayoutEffect(() => {
+    const share = readShareFromLocation()
+    if (share && isSceneKind(share.id)) {
+      engine.loadKind(share.id, false)
+      for (const [k, v] of Object.entries(share.params)) engine.setParam(k, v, false)
+      if (share.explore) useUIStore.getState().setExplore(true)
+    } else {
     const last = loadLast()
     if (last) {
       try {
@@ -50,6 +58,7 @@ export default function App() {
       } catch {
         /* ignore corrupt */
       }
+    }
     }
     const id = window.setInterval(() => persistLast(engine.toJSON(), engine.params), 8000)
     return () => window.clearInterval(id)
@@ -69,6 +78,7 @@ export default function App() {
       data-theme={theme}
       data-locale={locale}
       data-present={presentation || undefined}
+      data-explore={exploreMode || undefined}
       data-workspace={workspace}
       style={{ ['--left' as string]: presentation ? '0px' : `${left}px`, ['--right' as string]: presentation ? '0px' : `${right}px` }}
       onMouseDown={(e) => {

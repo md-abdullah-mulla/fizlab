@@ -12,6 +12,8 @@ import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import type { BodyState, Vec3 } from '@/types/scene'
 import { PresentationOverlay } from '@/components/presentation/PresentationMode'
+import { LabVisuals } from '@/components/viewport/LabVisuals'
+import { syncTwin, twinEngine } from '@/engine/twin'
 
 export function Viewport() {
   const t = useT()
@@ -59,6 +61,7 @@ export function Viewport() {
           <meshStandardMaterial color="#0c1018" roughness={1} metalness={0} />
         </mesh>
         <SceneExtras key={kind} />
+        <LabVisuals key={`${kind}-lab`} />
         <Bodies key={`${kind}-bodies`} />
         <Traces />
         <Vectors />
@@ -94,6 +97,14 @@ function SimLoop() {
   const lastFps = useRef(performance.now())
   useFrame((_, dt) => {
     engine.tick(dt)
+    const ui = useUIStore.getState()
+    if (ui.twinOn) {
+      if (twinEngine.scene.meta.id !== engine.scene.meta.id) syncTwin(engine.scene.meta.id, engine.params)
+      twinEngine.playing = engine.playing
+      twinEngine.speed = engine.speed
+      if (engine.time < 1e-6 && twinEngine.time > 1e-6) twinEngine.reset(false)
+      twinEngine.tick(dt)
+    }
     frames.current++
     const now = performance.now()
     if (now - lastFps.current > 500) {
@@ -202,6 +213,16 @@ function BodyMesh({ body, selected }: { body: BodyState; selected: boolean }) {
       <mesh castShadow onClick={onClick}>
         <sphereGeometry args={[body.radius ?? 0.2, 32, 24]} />
         <meshStandardMaterial color={color} roughness={0.35} metalness={0.15} />
+      </mesh>
+    )
+  }
+  if (body.type === 'cylinder') {
+    const r = body.radius ?? 0.2
+    const h = body.size?.[1] ?? 0.3
+    return (
+      <mesh castShadow rotation={[Math.PI / 2, 0, 0]} onClick={onClick}>
+        <cylinderGeometry args={[r, r, h, 24]} />
+        <meshStandardMaterial color={color} roughness={0.4} metalness={0.2} />
       </mesh>
     )
   }

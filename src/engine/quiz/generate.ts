@@ -266,6 +266,74 @@ export function generateQuiz(kind: SceneKind, params: Record<string, number>): Q
     ]
   }
 
+  if (kind === 'freeFall') {
+    return [
+      mcq('ff-mass', 'Ignoring air, free-fall time depends on mass as', 'বায়ু বাদ দিলে পতনকাল ভরের উপর', 'Independent of mass', 'ভর-নিরপেক্ষ', [['Proportional to m', 'm-এর সমানুপাতিক'], ['Inversely to m', 'ব্যস্তানুপাতিক'], ['Proportional to m²', 'm²-এর সমানুপাতিক']], 'g is the same for all masses near Earth.', 'পৃথিবীর কাছে সব ভরের g একই।', seed + 1),
+      mcq('ff-t', 'Time to fall from rest through height h is', 'বিশ্রাম থেকে h পড়তে সময়', '√(2h/g)', '√(2h/g)', [['2h/g', '2h/g'], ['h/g', 'h/g'], ['√(h/g)', '√(h/g)']], 'y = ½gt² ⇒ t = √(2h/g).', 'y = ½gt² ⇒ t = √(2h/g)।', seed + 2),
+      mcq('ff-g', 'On the Moon (smaller g) the same drop takes', 'চাঁদে (ছোট g) একই পতন', 'longer', 'বেশি সময়', [['less time', 'কম সময়'], ['the same time', 'একই সময়'], ['zero time', 'শূন্য সময়']], 't ∝ 1/√g.', 't ∝ 1/√g।', seed + 3),
+    ]
+  }
+  if (kind === 'atwood') {
+    const m1 = params.m1 ?? 1.2
+    const m2 = params.m2 ?? 2
+    const a = ((m2 - m1) / (m1 + m2)) * g
+    return [
+      mcq('aw-eq', 'If m₁ = m₂ the Atwood acceleration is', 'm₁ = m₂ হলে অ্যাটউড ত্বরণ', 'zero', 'শূন্য', [['g', 'g'], ['g/2', 'g/2'], ['infinite', 'অসীম']], 'Net force vanishes when the masses match.', 'ভর সমান হলে নেট বল শূন্য।', seed + 1),
+      mcq('aw-dir', 'The heavier mass', 'ভারী ভর', 'descends', 'নামে', [['rises', 'ওঠে'], ['does not move', 'নাড়ে না'], ['floats', 'ভাসে']], 'Net force is toward the heavier side.', 'নেট বল ভারী দিকে।', seed + 2),
+      mcq('aw-a', `m₁=${roundPretty(m1)}, m₂=${roundPretty(m2)} → a ≈`, `m₁=${roundPretty(m1)}, m₂=${roundPretty(m2)} → a ≈`, `${roundPretty(a, 2)} m/s²`, `${roundPretty(a, 2)} m/s²`, [[`${roundPretty(g, 2)} m/s²`, `${roundPretty(g, 2)} m/s²`], [`${roundPretty(a * 2, 2)} m/s²`, `${roundPretty(a * 2, 2)} m/s²`], ['0', '0']], 'a = (m₂−m₁)g/(m₁+m₂).', 'a = (m₂−m₁)g/(m₁+m₂)।', seed + 3),
+    ]
+  }
+  if (kind === 'circular') {
+    return [
+      mcq('ci-dir', 'Centripetal acceleration points', 'কেন্দ্রমুখী ত্বরণের দিক', 'toward the centre', 'কেন্দ্রের দিকে', [['outward', 'বাইরের দিকে'], ['tangent', 'স্পর্শক বরাবর'], ['up', 'উপরে']], 'a = v²/r radially inward.', 'a = v²/r ব্যাসার্ধ বরাবর ভিতরে।', seed + 1),
+      mcq('ci-r', 'At fixed v, if r is halved, a becomes', 'v স্থির, r অর্ধেক হলে a', '4×', '৪ গুণ', [['2×', '২ গুণ'], ['½×', '½ গুণ'], ['unchanged', 'অপরিবর্তিত']], 'a = v²/r so a ∝ 1/r.', 'a = v²/r তাই a ∝ 1/r।', seed + 2),
+      mcq('ci-f', 'The centripetal force is', 'কেন্দ্রমুখী বল', 'm v² / r', 'm v² / r', [['m v r', 'm v r'], ['m g', 'm g'], ['v / r', 'v / r']], 'Newton: F = ma with a = v²/r.', 'F = ma এবং a = v²/r।', seed + 3),
+    ]
+  }
+  if (kind === 'coulomb') {
+    return [
+      mcq('co-sign', 'Opposite charges', 'বিপরীত চার্জ', 'attract', 'আকর্ষণ করে', [['repel', 'বিকর্ষণ করে'], ['ignore each other', 'একে অপরকে মানে না'], ['orbit always', 'সবসময় ঘোরে']], 'Coulomb force is attractive for opposite signs.', 'বিপরীত চিহ্নে কুলম্ব বল আকর্ষণ।', seed + 1),
+      mcq('co-r', 'If r doubles, |F| becomes', 'r দ্বিগুণ হলে |F|', '1/4', '১/৪', [['1/2', '১/২'], ['2×', '২ গুণ'], ['4×', '৪ গুণ']], 'F ∝ 1/r².', 'F ∝ 1/r²।', seed + 2),
+      mcq('co-k', "Coulomb's law is", 'কুলম্বের সূত্র', 'F = k q₁ q₂ / r²', 'F = k q₁ q₂ / r²', [['F = q / r', 'F = q / r'], ['F = k q r', 'F = k q r'], ['F = m a', 'F = m a']], 'Inverse-square electric force.', 'বর্গের ব্যস্তানুপাতিক তড়িৎ বল।', seed + 3),
+    ]
+  }
+  if (kind === 'refraction') {
+    return [
+      mcq('rf-snell', "Snell's law is", 'স্নেলের সূত্র', 'n₁ sinθ₁ = n₂ sinθ₂', 'n₁ sinθ₁ = n₂ sinθ₂', [['n₁ θ₁ = n₂ θ₂', 'n₁ θ₁ = n₂ θ₂'], ['sin n = θ', 'sin n = θ'], ['n = c / θ', 'n = c / θ']], 'The ratio of sines follows the indices.', 'সাইন-এর অনুপাত চ্যুতি গুণাঙ্ক মেনে চলে।', seed + 1),
+      mcq('rf-tir', 'TIR can happen when light goes', 'TIR হয় যখন আলো যায়', 'denser → rarer, beyond critical angle', 'ঘন → হালকা, ক্রান্তি কোণের পরে', [['rarer → denser always', 'হালকা → ঘন সবসময়'], ['in vacuum only', 'শুধু শূন্যে'], ['if n = 1', 'n = ১ হলে']], 'Need n₁ > n₂ and θ > θ_c.', 'n₁ > n₂ এবং θ > θ_c লাগে।', seed + 2),
+      mcq('rf-air', 'From glass to air, the ray in air bends', 'কাচ থেকে বাতাসে রশ্মি', 'away from the normal', 'অভিলম্ব থেকে দূরে', [['toward the normal', 'অভিলম্বের দিকে'], ['not at all', 'মোটেই না'], ['into the glass', 'কাচের ভিতরে']], 'n decreases so θ increases.', 'n কমলে θ বাড়ে।', seed + 3),
+    ]
+  }
+  if (kind === 'photoelectric') {
+    return [
+      mcq('ph-cut', 'Below cutoff frequency, raising intensity', 'কাটঅফের নিচে তীব্রতা বাড়ালে', 'emits no electrons', 'ইলেকট্রন ছাড়ে না', [['emits more electrons', 'বেশি ইলেকট্রন ছাড়ে'], ['raises KE', 'KE বাড়ায়'], ['stops the metal', 'ধাতু থামায়']], 'Einstein: hf must exceed φ.', 'hf > φ হতে হবে।', seed + 1),
+      mcq('ph-ke', 'Maximum KE of photoelectrons is', 'ফটোইলেকট্রনের সর্বোচ্চ KE', 'hf − φ', 'hf − φ', [['hf', 'hf'], ['φ', 'φ'], ['h / f', 'h / f']], 'Leftover energy after the work function.', 'কার্যফলনের পর অবশিষ্ট শক্তি।', seed + 2),
+      mcq('ph-int', 'Intensity (above cutoff) controls', 'তীব্রতা (কাটঅফের উপরে) নিয়ন্ত্রণ করে', 'the number of electrons', 'ইলেকট্রনের সংখ্যা', [['the cutoff frequency', 'কাটঅফ কম্পাঙ্ক'], ['φ', 'φ'], ['Planck’s h', 'প্ল্যাঙ্কের h']], 'More photons → more electrons, not more KE each.', 'বেশি ফোটন = বেশি ইলেকট্রন, প্রতিটির KE নয়।', seed + 3),
+    ]
+  }
+  if (kind === 'bohr') {
+    return [
+      mcq('bo-e', 'Energy of level n is', 'স্তর n-এর শক্তি', '−13.6 eV / n²', '−13.6 eV / n²', [['−13.6 n', '−13.6 n'], ['13.6 n²', '13.6 n²'], ['0', '0']], 'Hydrogen Bohr formula.', 'হাইড্রোজেন বোর সূত্র।', seed + 1),
+      mcq('bo-r', 'Radius grows with n as', 'ব্যাসার্ধ n-এর সাথে', 'n²', 'n²', [['n', 'n'], ['1/n', '1/n'], ['n³', 'n³']], 'rₙ = n² a₀.', 'rₙ = n² a₀।', seed + 2),
+      mcq('bo-1', 'The ground state is', 'গ্রাউন্ড স্টেট', 'n = 1', 'n = ১', [['n = 0', 'n = ০'], ['n = ∞', 'n = ∞'], ['n = 2', 'n = ২']], 'Smallest n, most negative energy.', 'সবচেয়ে ছোট n, সবচেয়ে ঋণাত্মক শক্তি।', seed + 3),
+    ]
+  }
+  if (kind === 'circuit') {
+    return [
+      mcq('ck-ohm', "Ohm's law", 'ওমের সূত্র', 'V = I R', 'V = I R', [['V = I / R', 'V = I / R'], ['P = I + V', 'P = I + V'], ['I = R / V', 'I = R / V']], 'Voltage drop across a resistor.', 'রোধে বিভব পতন।', seed + 1),
+      mcq('ck-tau', 'The time constant of an RC circuit is', 'RC বর্তনীর সময় ধ্রুবক', 'RC', 'RC', [['R / C', 'R / C'], ['C / R', 'C / R'], ['R + C', 'R + C']], 'Q(t) relaxes as e^{−t/RC}.', 'Q(t) e^{−t/RC} মতো বদলায়।', seed + 2),
+      mcq('ck-p', 'Instantaneous power is', 'তাৎক্ষণিক ক্ষমতা', 'P = V I', 'P = V I', [['P = V / I', 'P = V / I'], ['P = I − V', 'P = I − V'], ['P = R', 'P = R']], 'Electrical power into the circuit.', 'বর্তনীতে তড়িৎ ক্ষমতা।', seed + 3),
+    ]
+  }
+  if (kind === 'wave' || kind === 'orbit' || kind === 'vectorAdd' || kind === 'buoyancy') {
+    const label = kind
+    return [
+      mcq(`${label}-1`, 'This lab is meant to be explored with sliders.', 'স্লাইডার ঘুরিয়ে এই ল্যাবটা ঘুরে দেখো।', 'True', 'সত্য', [['False', 'মিথ্যা'], ['Only in space', 'শুধু মহাকাশে'], ['Never', 'কখনো না']], 'Play, then change one variable at a time.', 'চালাও, তারপর একবারে একটা চলক বদলাও।', seed + 1),
+      mcq(`${label}-2`, 'Graphs update', 'গ্রাফ আপডেট হয়', 'live, as the sim runs', 'সিম চললেই লাইভ', [['only after export', 'শুধু এক্সপোর্টের পর'], ['never', 'কখনো না'], ['once a day', 'দিনে একবার']], 'The graph panel samples every physics tick.', 'গ্রাফ প্রতি পদার্থ-টিক নমুনা নেয়।', seed + 2),
+      mcq(`${label}-3`, 'A good experiment changes', 'ভালো পরীক্ষা বদলায়', 'one variable at a time', 'একবারে একটি চলক', [['all sliders at once', 'সব স্লাইডার একসাথে'], ['nothing', 'কিছু না'], ['only the camera', 'শুধু ক্যামেরা']], 'Then you can see cause and effect.', 'তখন কারণ-প্রভাব ধরা যায়।', seed + 3),
+    ]
+  }
+
   // collision
   const equal = Math.abs((params.m1 ?? 2) - (params.m2 ?? 2)) < 1e-6
   return [

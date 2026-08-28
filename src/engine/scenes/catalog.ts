@@ -4,17 +4,19 @@ import { inclinedPlaneSim } from './inclinedPlane'
 import { pendulumSim } from './pendulum'
 import { projectileSim } from './projectile'
 import { springMassSim } from './springMass'
+import { EXTRA_ORDER, EXTRA_SCENES, EXTRA_SIMULATORS } from './extras'
 import type { SceneSimulator } from '@/engine/physics/types'
 
-export const SIMULATORS: Record<SceneKind, SceneSimulator> = {
+export const SIMULATORS = {
   projectile: projectileSim,
   pendulum: pendulumSim,
   springMass: springMassSim,
   inclinedPlane: inclinedPlaneSim,
   collision: collisionSim,
-}
+  ...EXTRA_SIMULATORS,
+} as Record<SceneKind, SceneSimulator>
 
-export const PRESET_SCENES: Record<SceneKind, SceneDocument> = {
+export const PRESET_SCENES = {
   projectile: {
     version: 1,
     meta: {
@@ -265,7 +267,8 @@ export const PRESET_SCENES: Record<SceneKind, SceneDocument> = {
       { id: 'energy', label: 'KE', labelBn: 'গতিশক্তি', color: '#ff4d6d', unit: 'J' },
     ],
   },
-}
+  ...EXTRA_SCENES,
+} as Record<SceneKind, SceneDocument>
 
 export const SCENE_ORDER: SceneKind[] = [
   'projectile',
@@ -273,6 +276,7 @@ export const SCENE_ORDER: SceneKind[] = [
   'springMass',
   'inclinedPlane',
   'collision',
+  ...EXTRA_ORDER,
 ]
 
 export function cloneScene(kind: SceneKind): SceneDocument {
@@ -303,4 +307,12 @@ export const FORMULA_LIBRARY: {
   { id: 'incline-a', raw: 'a = g*(sin(theta) - mu*cos(theta))', latex: 'a = g(\\sin\\theta - \\mu\\cos\\theta)', topic: 'Friction', topicBn: 'ঘর্ষণ', scene: 'inclinedPlane' },
   { id: 'normal', raw: 'N = m*g*cos(theta)', latex: 'N = mg\\cos\\theta', topic: 'Friction', topicBn: 'ঘর্ষণ', scene: 'inclinedPlane' },
   { id: 'momentum', raw: 'p = m1*v1 + m2*v2', latex: 'p = m_1 v_1 + m_2 v_2', topic: 'Momentum', topicBn: 'ভরবেগ', scene: 'collision' },
+  { id: 'freefall', raw: 'y = h - 0.5*g*t^2', latex: 'y = h - \\tfrac{1}{2}gt^{2}', topic: 'Free fall', topicBn: 'মুক্ত পতন', scene: 'freeFall' },
+  { id: 'atwood', raw: 'a = (m2-m1)*g/(m1+m2)', latex: 'a = \\frac{(m_2-m_1)g}{m_1+m_2}', topic: 'Newton', topicBn: 'নিউটন', scene: 'atwood' },
+  { id: 'centrip', raw: 'a = v^2/r', latex: 'a = v^{2}/r', topic: 'Circular motion', topicBn: 'বৃত্তীয় গতি', scene: 'circular' },
+  { id: 'coulomb', raw: 'F = k*q1*q2/r^2', latex: 'F = kq_1q_2/r^{2}', topic: 'Electrostatics', topicBn: 'স্থির তড়িৎ', scene: 'coulomb' },
+  { id: 'ohm', raw: 'I = V/R', latex: 'I = V/R', topic: 'Current', topicBn: 'চল তড়িৎ', scene: 'circuit' },
+  { id: 'snell', raw: 'n1*sin(theta)=n2*sin(theta2)', latex: 'n_1\\sin\\theta_1=n_2\\sin\\theta_2', topic: 'Optics', topicBn: 'আলো', scene: 'refraction' },
+  { id: 'photo', raw: 'KE = h*f - W', latex: 'K = hf-\\phi', topic: 'Modern', topicBn: 'আধুনিক', scene: 'photoelectric' },
+  { id: 'bohr', raw: 'E = -13.6/n^2', latex: 'E_n=-13.6/n^{2}', topic: 'Atom', topicBn: 'পরমাণু', scene: 'bohr' },
 ]

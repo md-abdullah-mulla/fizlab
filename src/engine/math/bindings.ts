@@ -315,7 +315,7 @@ export function classifyVariables(names: string[]): {
   return { independent, derived, unknown }
 }
 
-export const SCENE_PARAMS: Record<SceneKind, string[]> = {
+export const SCENE_PARAMS: Partial<Record<SceneKind, string[]>> = {
   projectile: ['u', 'theta', 'g', 'm', 'Cd'],
   pendulum: ['L', 'm', 'g', 'theta', 'c'],
   springMass: ['k', 'm', 'A', 'c', 'g'],
@@ -331,6 +331,18 @@ const INITIAL_BY_SCENE: Record<SceneKind, Set<string>> = {
   springMass: new Set(['A']),
   inclinedPlane: new Set(['theta']),
   collision: new Set(['v1', 'v2']),
+  freeFall: new Set(['h']),
+  atwood: new Set(),
+  vectorAdd: new Set(),
+  circular: new Set(),
+  orbit: new Set(['r']),
+  wave: new Set(),
+  coulomb: new Set(),
+  circuit: new Set(['V', 'C']),
+  refraction: new Set(),
+  photoelectric: new Set(),
+  bohr: new Set(),
+  buoyancy: new Set(),
 }
 
 export function isInitialParam(kind: SceneKind, name: string): boolean {

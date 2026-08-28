@@ -6,6 +6,18 @@ export type SceneKind =
   | 'springMass'
   | 'inclinedPlane'
   | 'collision'
+  | 'freeFall'
+  | 'atwood'
+  | 'vectorAdd'
+  | 'circular'
+  | 'orbit'
+  | 'wave'
+  | 'coulomb'
+  | 'circuit'
+  | 'refraction'
+  | 'photoelectric'
+  | 'bohr'
+  | 'buoyancy'
 
 export type ObjectType = 'sphere' | 'box' | 'cylinder' | 'anchor' | 'plane' | 'wedge'
 

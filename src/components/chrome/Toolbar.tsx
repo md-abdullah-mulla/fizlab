@@ -16,6 +16,8 @@ import { useT } from '@/hooks/useT'
 import { useSimStore } from '@/store/simStore'
 import { useUIStore } from '@/store/uiStore'
 import { startRecording } from '@/lib/record'
+import { shareUrl } from '@/engine/share'
+import { syncTwin } from '@/engine/twin'
 
 export function Toolbar() {
   const t = useT()
@@ -27,6 +29,9 @@ export function Toolbar() {
   const annotate = useUIStore((s) => s.annotate)
   const recording = useUIStore((s) => s.recording)
   const perfMode = useUIStore((s) => s.perfMode)
+  const ghostOn = useUIStore((s) => s.ghostOn)
+  const twinOn = useUIStore((s) => s.twinOn)
+  const exploreMode = useUIStore((s) => s.exploreMode)
   const toast = useUIStore((s) => s.toast)
 
   return (
@@ -101,6 +106,49 @@ export function Toolbar() {
         </button>
         <button className="icon-btn" data-on={perfMode} title={t('toolbar.perf')} onClick={() => useUIStore.getState().togglePerf()}>
           PERF
+        </button>
+        <button
+          className="icon-btn"
+          data-on={ghostOn}
+          title={t('toolbar.ghost')}
+          onClick={() => useUIStore.getState().toggleGhost()}
+        >
+          GHOST
+        </button>
+        <button
+          className="icon-btn"
+          data-on={twinOn}
+          title={t('toolbar.twin')}
+          onClick={() => {
+            const on = !useUIStore.getState().twinOn
+            useUIStore.getState().toggleTwin()
+            if (on) syncTwin(engine.scene.meta.id, engine.params)
+          }}
+        >
+          TWIN
+        </button>
+        <button
+          className="icon-btn"
+          title={t('toolbar.share')}
+          onClick={async () => {
+            const url = shareUrl(exploreMode)
+            try {
+              await navigator.clipboard.writeText(url)
+              toast(t('copy.done'))
+            } catch {
+              toast(url)
+            }
+          }}
+        >
+          SHARE
+        </button>
+        <button
+          className="icon-btn"
+          data-on={exploreMode}
+          title={t('toolbar.explore')}
+          onClick={() => useUIStore.getState().setExplore(!exploreMode)}
+        >
+          EXPLORE
         </button>
       </div>
     </div>

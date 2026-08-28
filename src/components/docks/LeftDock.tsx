@@ -1,6 +1,7 @@
 import { KatexView } from '@/components/KatexView'
 import { engine } from '@/engine/SimulationEngine'
 import { FORMULA_LIBRARY, PRESET_SCENES, SCENE_ORDER } from '@/engine/scenes/catalog'
+import { CHAPTERS, HINTS } from '@/engine/curriculum'
 import { useT } from '@/hooks/useT'
 import { fmt, sliderDigits } from '@/lib/format'
 import { useSimStore } from '@/store/simStore'
@@ -13,12 +14,13 @@ export function LeftDock() {
   const setTab = useUIStore((s) => s.setLeftTab)
   const locale = useUIStore((s) => s.locale)
   const width = useUIStore((s) => s.leftWidth)
+  const explore = useUIStore((s) => s.exploreMode)
   useSimStore((s) => s.rev)
 
   return (
     <aside className="dock" style={{ width }} aria-label="Left dock">
       <div className="dock-tabs">
-        {(['scenes', 'formula', 'sliders'] as const).map((id) => (
+        {(explore ? (['scenes', 'sliders'] as const) : (['scenes', 'formula', 'sliders'] as const)).map((id) => (
           <button key={id} data-on={tab === id} onClick={() => setTab(id)}>
             {id === 'scenes' ? t('panel.scenes') : id === 'formula' ? t('panel.formula') : t('panel.sliders')}
           </button>
@@ -36,12 +38,40 @@ export function LeftDock() {
 function SceneLibrary({ locale }: { locale: 'en' | 'bn' }) {
   const t = useT()
   const current = engine.scene.meta.id
+  const chapterId = useUIStore((s) => s.chapterId)
+  const setChapterId = useUIStore((s) => s.setChapterId)
+  const q = useUIStore((s) => s.sceneQuery)
+  const setQ = useUIStore((s) => s.setSceneQuery)
+  const hint = HINTS[current]
+  const ids = SCENE_ORDER.filter((id) => {
+    const doc = PRESET_SCENES[id]
+    if (chapterId !== 'all') {
+      const ch = CHAPTERS.find((c) => c.id === chapterId)
+      if (ch && !ch.scenes.includes(id)) return false
+    }
+    if (!q.trim()) return true
+    const hay = `${doc.meta.name} ${doc.meta.nameBn} ${doc.meta.topic} ${doc.meta.curriculum}`.toLowerCase()
+    return hay.includes(q.toLowerCase())
+  })
   return (
     <div>
       <p className="panel-title">{t('panel.scenes')}</p>
-      {SCENE_ORDER.map((id) => (
+      <input className="text-input" style={{ minHeight: 34, marginBottom: 8 }} placeholder={t('formula.search')} value={q} onChange={(e) => setQ(e.target.value)} />
+      <div className="chip-row">
+        <button className="chip" data-on={chapterId === 'all'} onClick={() => setChapterId('all')}>
+          {locale === 'bn' ? 'সব' : 'All'}
+        </button>
+        {CHAPTERS.map((c) => (
+          <button key={c.id} className="chip" data-on={chapterId === c.id} onClick={() => setChapterId(c.id)}>
+            {locale === 'bn' ? c.titleBn : c.title}
+          </button>
+        ))}
+      </div>
+      {hint && <div className="hint-card">{locale === 'bn' ? hint.bn : hint.en}</div>}
+      {ids.map((id) => (
         <SceneCard key={id} id={id} active={current === id} locale={locale} />
       ))}
+      {ids.length === 0 && <p className="err">{locale === 'bn' ? 'কোনো সিন মেলেনি' : 'No scenes match'}</p>}
     </div>
   )
 }

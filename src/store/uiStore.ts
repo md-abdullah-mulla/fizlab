@@ -36,6 +36,11 @@ interface UIState {
   toasts: Toast[]
   fitNonce: number
   recording: boolean
+  ghostOn: boolean
+  twinOn: boolean
+  exploreMode: boolean
+  chapterId: string
+  sceneQuery: string
   setLocale: (locale: Locale) => void
   setTheme: (theme: Theme) => void
   toggleTheme: () => void
@@ -64,6 +69,11 @@ interface UIState {
   dismissToast: (id: number) => void
   requestFit: () => void
   setRecording: (v: boolean) => void
+  toggleGhost: () => void
+  toggleTwin: () => void
+  setExplore: (v: boolean) => void
+  setChapterId: (id: string) => void
+  setSceneQuery: (q: string) => void
 }
 
 let toastSeq = 1
@@ -95,6 +105,11 @@ export const useUIStore = create<UIState>()(
       toasts: [],
       fitNonce: 0,
       recording: false,
+      ghostOn: true,
+      twinOn: false,
+      exploreMode: false,
+      chapterId: 'all',
+      sceneQuery: '',
       setLocale: (locale) => set({ locale }),
       setTheme: (theme) => set({ theme }),
       toggleTheme: () => set({ theme: get().theme === 'dark' ? 'light' : 'dark' }),
@@ -132,6 +147,11 @@ export const useUIStore = create<UIState>()(
       dismissToast: (id) => set({ toasts: get().toasts.filter((t) => t.id !== id) }),
       requestFit: () => set({ fitNonce: get().fitNonce + 1 }),
       setRecording: (recording) => set({ recording }),
+      toggleGhost: () => set({ ghostOn: !get().ghostOn }),
+      toggleTwin: () => set({ twinOn: !get().twinOn }),
+      setExplore: (exploreMode) => set({ exploreMode }),
+      setChapterId: (chapterId) => set({ chapterId }),
+      setSceneQuery: (sceneQuery) => set({ sceneQuery }),
     }),
     {
       name: 'fizlab-ui',
