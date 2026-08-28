@@ -29,13 +29,16 @@ export default function App() {
 
   useEffect(() => {
     let lastId = engine.scene.meta.id
-    return engine.onChange(() => {
+    const unsub = engine.onChange(() => {
       if (engine.scene.meta.id !== lastId) {
         lastId = engine.scene.meta.id
         const raw = engine.formula?.raw
         if (raw) useUIStore.getState().setFormulaDraft(raw)
       }
     })
+    return () => {
+      unsub()
+    }
   }, [])
 
   useEffect(() => {
